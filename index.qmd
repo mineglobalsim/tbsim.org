@@ -1,0 +1,76 @@
+---
+title: "TBsim: Tuberculosis Agent-Based Simulator"
+pagetitle: "TBsim: Tuberculosis Agent-Based Simulator"
+---
+
+## Overview
+
+TBsim is an open-source agent-based model for simulating tuberculosis transmission, disease progression, and treatment outcomes in populations. Built on the [Starsim](https://starsim.org/) agent-based modeling platform, it enables researchers to evaluate intervention strategies, explore disease dynamics under different conditions, and inform TB control policy decisions.
+
+TBsim implements the LSHTM "spectrum of TB disease" natural history — susceptible → infection / cleared → non-infectious → asymptomatic → symptomatic → treatment / treated / death — and is designed to support evaluating active case-finding and population-wide screening algorithms (e.g., CXR and NAAT workflows) as in Schwalb et al. 2025. TBsim also includes a multi-strain, drug-resistance extension (`tbsim.resistance`) for modeling `2ⁿ` strains over `n` drugs, with fitness costs, superinfection, de-novo and acquired resistance, drug-susceptibility testing, and strain-aware treatment and preventive therapy.
+
+::: {.callout-note}
+TBsim is still under active development; results may change without warning.
+:::
+
+<!-- action buttons -->
+<div class="col-md-12 ml-auto mr-auto">
+<ul id="icons-links" class="text-center" style="margin-top:0px; list-style: none; padding: 0;">
+<li style="display:inline; margin: 5px;">
+<a href="https://starsim.org/tbsim" target="_blank"><button class="btn btn-primary">Docs</button></a>
+</li>
+<li style="display:inline; margin: 5px;">
+<a href="https://starsim.org/tbsim/tutorials/" target="_blank"><button class="btn btn-primary">Tutorials</button></a>
+</li>
+<li style="display:inline; margin: 5px;">
+<a href="https://github.com/starsimhub/tbsim" target="_blank"><button class="btn btn-primary">Code</button></a>
+</li>
+</ul>
+</div>
+
+## Key features
+
+- **Agent-based and stochastic**: Each person is an agent with their own TB state, contacts, and treatment history, running on Starsim's common-random-number force-of-infection engine so uncertainty is quantified across runs.
+- **LSHTM TB natural history**: The full "spectrum of TB disease" state machine (susceptible → infection / cleared → non-infectious → asymptomatic → symptomatic → treatment / treated / death), with optional front-loaded progression matching historical household-contact data.
+- **Multi-strain and drug resistance** (`tbsim.resistance`): `2ⁿ` strains over `n` drugs with per-strain fitness costs, superinfection, de-novo and acquired resistance, strain-aware treatment and TPT, and DST diagnostics — validated against a two-strain reference ODE.
+- **Interventions** (product + delivery architecture): BCG, TB preventive therapy (TPT), diagnostic products (Xpert, OralSwab, FujiLAM, CAD), treatment products (DOTS, FirstLine, SecondLine), health-seeking behavior, and a time-varying transmission modifier.
+- **Comorbidities**: HIV disease model with HIV interventions and a TB–HIV connector; malnutrition model with a TB–nutrition connector.
+- **Demographics with household-aware migration**: bidirectional immigration and emigration with configurable age profiles, TB-state-aware imports, household integration, and optional population-size maintenance.
+- **Analyzers**: household structure (sizes, age-mixing, contact patterns) and resistance-origin decomposition (de-novo vs treatment-acquired vs transmitted vs TPT-acquired).
+- **Fast**: realistic country-scale scenarios run on a standard laptop.
+
+## Publications
+
+TBsim does not yet have its own methods paper, and no peer-reviewed publications using TBsim have appeared yet — the model is still under active development. This section will be updated as papers appear.
+
+### Papers from the TBsim development team
+
+*None yet.* A TBsim methods paper is in preparation.
+
+### Papers from external authors
+
+*None yet.* If you have published work using TBsim, please let us know so we can add it here.
+
+### Scientific basis
+
+TBsim is not itself the source of these works, but it implements or draws on them:
+
+<div style="margin-left: 2em;">
+<p>Schwalb A, et al. (2025). <strong>A novel modelling framework to estimate the impact of active case-finding interventions for tuberculosis.</strong> <em>PLOS Global Public Health</em>. <a href="https://doi.org/10.1371/journal.pgph.0005050" class="uri">https://doi.org/10.1371/journal.pgph.0005050</a> — the LSHTM "spectrum of TB disease" natural history and active case-finding framework TBsim implements.</p>
+</div>
+
+<div style="margin-left: 2em;">
+<p>Bhargava A, et al. (2023). <strong>Nutritional supplementation to prevent tuberculosis incidence in household contacts of patients with pulmonary tuberculosis in India (RATIONS): a field-based, open-label, cluster-randomised, controlled trial.</strong> <em>The Lancet</em>. <a href="https://doi.org/10.1016/S0140-6736(23)01231-X" class="uri">https://doi.org/10.1016/S0140-6736(23)01231-X</a> — informs the TB–nutrition comorbidity module.</p>
+</div>
+
+<div style="margin-left: 2em;">
+<p>TBsim is built on the <strong>Starsim</strong> agent-based modeling platform; see <a href="https://starsim.org/" class="uri">https://starsim.org/</a> for the current Starsim citation.</p>
+</div>
+
+## Contact
+
+Questions, collaborations, or publications to list?
+
+- **Email**: `info@starsim.org` &nbsp;<small>(copy; or [open in mail client](mailto:info@starsim.org))</small>
+- **Slack**: [starsim-idm.slack.com](https://starsim-idm.slack.com)
+- **Issues / contributing**: [github.com/starsimhub/tbsim](https://github.com/starsimhub/tbsim) — see [`contributing.md`](https://github.com/starsimhub/tbsim/blob/main/contributing.md) and the [code of conduct](https://github.com/starsimhub/tbsim/blob/main/code_of_conduct.md).
