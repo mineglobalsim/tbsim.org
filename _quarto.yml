@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: _site
+  title: "TBsim"
+
+website:
+  title: "TBsim"
+  description: "TBsim: an agent-based model of tuberculosis transmission, disease progression, and treatment, built on Starsim."
+  image: ./assets/starsim-logo-dark.png
+  favicon: ./assets/favicon.ico
+
+  repo-url: https://github.com/starsimhub/tbsim
+  repo-actions: [issue]
+  page-navigation: true
+  search:
+    type: overlay
+
+  page-footer:
+    center: "TBsim v{{< var version >}} ({{< var versiondate >}}).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. [Privacy and Cookies Notice](https://www.gatesfoundation.org/Privacy-and-Cookies-Notice) | [Terms of Use](https://www.gatesfoundation.org/Terms-of-Use)"
+    right:
+      - icon: github
+        href: https://github.com/starsimhub/tbsim
+        aria-label: GitHub
+      - icon: envelope-at-fill
+        href: mailto:info@starsim.org
+      - icon: slack
+        href: https://starsim-idm.slack.com
+      - icon: globe
+        href: https://starsim.org/
+
+  navbar:
+    logo: ./assets/starsim-logo-dark.png
+    title: "TBsim"
+    background: dark
+    collapse-below: lg
+
+    tools:
+      - icon: github
+        href: https://github.com/starsimhub/tbsim
+        menu:
+          - text: Source Code
+            href: https://github.com/starsimhub/tbsim
+          - text: Report a Bug
+            href: https://github.com/starsimhub/tbsim/issues
+      - icon: envelope-at-fill
+        href: mailto:info@starsim.org
+      - icon: slack
+        href: https://starsim-idm.slack.com
+      - icon: globe
+        href: https://starsim.org
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    anchor-sections: true
+    link-external-newwindow: true
