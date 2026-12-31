@@ -4,3 +4,5 @@ _site/
 *.swp
 .venv/
 __pycache__/
+
+/.quarto/
