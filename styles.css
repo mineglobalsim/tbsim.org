@@ -1,6 +1,7 @@
-/* TBsim site — fonts and colors matched to covasim.org / fpsim.org */
-
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap");
+/* TBsim site — fonts and colors matched to covasim.org / fpsim.org.
+   Those sites name Raleway in CSS but do not load the font file, so the
+   browser paints the next available face (Helvetica on macOS). Do not
+   @import Raleway here, or the page renders lighter than the references. */
 
 :root {
   --bs-primary: #1a1a1a;
@@ -44,6 +45,10 @@ p {
 body {
   color: #55595c;
   background-color: #fff;
+  /* Cosmo turns on antialiased smoothing, which thins strokes on macOS.
+     Covasim and FPsim leave this at the browser default. */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 /* Headings — uppercase, 3px tracking, weight 600, near-black */
